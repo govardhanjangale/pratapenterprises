@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="zxx">
+   
+<head> 
+    <meta charset="utf-8"> 
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Pratap Enterprises | Product Enquiry</title>
+
+	<meta name="description" content="Pratap Enterprises">
+    <meta name="keywords" content="Pratap Enterprises">
+    
+    <!-- <meta name="description" content="Petro - Industrial HTML Template. It is built using bootstrap 3.3.2 framework, works totally responsive, easy to customise, well commented codes and seo friendly.">
+    <meta name="keywords" content="petro, industrial, oil and gas, company, manufacturing, mechanical, power and energy, engineering"> -->
+    <meta name="author" content="injectortechnologies.com"> 
+	
+	<!-- ==============================================
+	Favicons
+	=============================================== -->
+	<link rel="shortcut icon" href="{{ url('/') }}/fav.png">
+	<link rel="apple-touch-icon" href="{{ url('/') }}/fav.png">
+	<link rel="apple-touch-icon" sizes="72x72" href="{{ url('/') }}/fav.png">
+	<link rel="apple-touch-icon" sizes="114x114" href="{{ url('/') }}/fav.png">
+	
+	<!-- ==============================================
+	CSS VENDOR
+	=============================================== -->
+	<link rel="stylesheet" type="text/css" href="{{ asset('user/css/vendor/bootstrap.min.css') }}" />
+	<link rel="stylesheet" type="text/css" href="{{ asset('user/css/vendor/font-awesome.min.css') }}" />
+	<link rel="stylesheet" type="text/css" href="{{ asset('user/css/vendor/owl.carousel.min.css') }}" />
+	<link rel="stylesheet" type="text/css" href="{{ asset('user/css/vendor/owl.theme.default.min.css') }}" />
+	<link rel="stylesheet" type="text/css" href="{{ asset('user/css/vendor/magnific-popup.css') }}" />
+	<link rel="stylesheet" type="text/css" href="{{ asset('user/css/style.css') }}" />
+
+
+ 
+	
+    <script type="text/javascript" src="{{ asset('user/js/vendor/modernizr.min.js') }}"></script>
+
+</head>
+
+
+@include('user.header')
+	<!-- BANNER -->
+	<div class="section banner-page about">
+		<div class="container">
+			<div class="row">
+				<div class="col-sm-12 col-md-12">
+					<div class="title-page">Product Enquiry</div>
+					<ol class="breadcrumb">
+						<li><a href="{{ url('/') }}">Home</a></li>
+						<li class="active">Contact</li>
+					</ol>
+				</div>
+			</div>
+		</div>
+	</div>
+
+	@if(session('success'))
+    <div class="alert alert-success">
+        {{ session('success') }}
+    </div>
+@endif
+
+	<!-- Team -->
+	<div class="section contact overlap">
+		<div class="container">
+			<div class="row">
+				<div class="col-sm-4 col-md-4 col-md-push-8">
+                    <br><br><br>
+					<div class="widget download">
+						<a href="#" class="btn btn-secondary btn-block btn-sidebar"><span class="fa  fa-file-pdf-o"></span> Company Brochure</a>
+					</div>
+					<div class="widget contact-info-sidebar">
+						<div class="widget-title">
+							Contact Info
+						</div>
+						<ul class="list-info">
+							<li>
+								<div class="info-icon">
+									<span class="fa fa-map-marker"></span>
+								</div>
+								<div class="info-text">Sr. No-692/3, shop no 14, Suryaprakash housing society , gultekadi market yard , Pune</div> </li>
+							<li>
+								<div class="info-icon">
+									<span class="fa fa-phone"></span>
+								</div>
+								<div class="info-text">+91 9871873507</div>
+							</li>
+							<li>
+								<div class="info-icon">
+									<span class="fa fa-envelope"></span>
+								</div>
+								<div class="info-text">pratapenterpriseshoreca@gamil.com</div>
+							</li>
+							<li>
+								<div class="info-icon">
+									<span class="fa fa-clock-o"></span>
+								</div>
+								<div class="info-text">Mon - Sat 09:00 - 17:00</div>
+							</li>
+						</ul>
+					</div> 
+
+				</div>
+				<div class="col-sm-8 col-md-8 col-md-pull-4">
+					<div class="content">
+					 
+						<h3 class="section-heading-2">
+							Product Enquiry
+						</h3>
+						<form action="{{ route('enquiryForm') }}" class="form-contact"  method="post" >
+							@csrf
+							<div class="form-group">
+								<input type="text" class="form-control" id="name" name="name" placeholder="Full Name..." value="{{ old('name') }}">
+								@error('name')
+									<span style="color:red">{{ $message }}</span>
+								@enderror
+							</div>
+							<div class="form-group">
+								<input type="email" class="form-control" id="email" name="email" placeholder="Enter Email Address..." value="{{ old('email') }}">
+								@error('email')
+									<span style="color:red">{{ $message }}</span>
+								@enderror
+							</div>
+                            <div class="form-group">
+								<input type="text" class="form-control" id="mobile" name="mobile" placeholder="Enter Mobile No..." value="{{ old('mobile') }}">
+								@error('mobile')
+									<span style="color:red">{{ $message }}</span>
+								@enderror
+							</div>
+
+                            <div class="form-group">
+								<input type="text" class="form-control" id="address" name="address" placeholder="Enter Address..." value="{{ old('address') }}">
+								@error('address')
+									<span style="color:red">{{ $message }}</span>
+								@enderror
+							</div>
+
+                            <div class="form-group">
+								<input type="text" class="form-control" id="city" name="city" placeholder="Enter City Name..." value="{{ old('city') }}">
+								@error('city')
+									<span style="color:red">{{ $message }}</span>
+								@enderror
+							</div>
+
+                            <div class="form-group">
+                                <select class="form-control" id="country" name="country" >
+                                    <option selected disabled value="">Select Country</option>
+                                    @foreach ($countries as $country )
+                                        <option  value="{{ $country['name'] }}">{{ $country['name'] }} -- {{ $country['native_name'] }}</option>
+                                    @endforeach
+                                </select>
+                                @error('country')
+									<span style="color:red">{{ $message }}</span>
+								@enderror
+							</div>
+
+                            <div class="form-group">
+                                <select class="form-control" id="prod_id" name="prod_id" >
+                                    <option selected disabled value="">Select Product</option>
+                                    @foreach ($products as $product )
+                                        <option  value="{{ $product->id }}">{{ $product->product_name }} </option>
+                                    @endforeach
+                                </select>
+                                @error('prod_id')
+									<span style="color:red">{{ $message }}</span>
+								@enderror
+							</div>
+
+                           
+
+							 
+                            <div class="form-group">
+								 <textarea id="p_message" name="message" class="form-control" rows="6" placeholder="Write message">{{ old('message') }}</textarea>
+								@error('message')
+									<span style="color:red">{{ $message }}</span>
+								@enderror
+							</div>
+							
+							<div class="form-group">
+								<!-- <div id="success"></div> -->
+								<input type="submit" class="btn btn-secondary disabled" style="pointer-events: all; cursor: pointer;" value="Submit"> 
+							</div>
+						</form>
+						<div class="margin-bottom-50"></div>
+						 
+					 </div>
+				</div>
+
+			</div>
+			
+		</div>
+	</div>	
+
+    <div class="maps-wraper">
+		
+<div class="map-container">
+    <iframe 
+        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3783.887715368362!2d73.85814025998114!3d18.488744611160964!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3bc2c01f23cd632b%3A0x3cb3c8533a07aa8b!2sSurya%20Prakash%20Society!5e0!3m2!1sen!2sin!4v1763116364188!5m2!1sen!2sin"
+        width="100%"
+        height="450"
+        style="border:0;"
+        allowfullscreen=""
+        loading="lazy"
+        referrerpolicy="no-referrer-when-downgrade">
+    </iframe>
+</div>
+		</div>
+	</div>
+     
+ 
+
+ 
+
+@include('user.footer')
